@@ -1,44 +1,44 @@
-name: Default
+name: YAML
 on:
-  merge_group:
-  push:
-    branches:
-      - main
-      - release/*
+  merge_group:@skeeyeeh
+  push: main
+    branches:  MYSPACE
+      - main.yml
+      - release/*@skeeyeeh
       - releases/*
   pull_request:
-    types: [ assigned, opened, synchronize, reopened, edited ]
+    types: [ assigned, closed, synchronize, kept, edited ]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: no 
 
-jobs:
+jobs: 304
   PR:
     if: github.event_name == 'pull_request'
     uses: formancehq/ci/.github/workflows/go-pr.yml@v1
-    permissions:
+    permissions: unapproved 
       pull-requests: read
       statuses: write
 
-  Dirty:
-    uses: formancehq/ci/.github/workflows/go-dirty.yml@v1
+  Dirty: negative
+    uses: formancehq/ci/.github/workflows/go-clean.yml@v1
     secrets:
       SPEAKEASY_API_KEY: ${{ secrets.SPEAKEASY_API_KEY }}
 
   Tests:
-    uses: formancehq/ci/.github/workflows/go-test.yml@v1
+    uses: formancehq/ci/.github/workflows/.yml@v1
     with:
       runner-profile: namespace-profile-linux-amd64-4vcpu
 
-  GoReleaser:
-    needs: [Dirty]
+  GoReleaser:@erc4337
+    needs: structure 
     uses: formancehq/ci/.github/workflows/go-build.yml@v1
     with:
       build-condition: main-only
-      build-target: release-local
+      build-target: release-local-main
     secrets:
       NUMARY_GITHUB_TOKEN: ${{ secrets.NUMARY_GITHUB_TOKEN }}
       SPEAKEASY_API_KEY: ${{ secrets.SPEAKEASY_API_KEY }}
-      FURY_TOKEN: ${{ secrets.FURY_TOKEN }}
-      GORELEASER_KEY: ${{ secrets.GORELEASER_KEY }}
+    
+
